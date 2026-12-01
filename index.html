@@ -24,14 +24,14 @@
 
 <main id="stage" class="stage">
   <section class="hud" aria-label="Game status">
-    <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">60</span></div>
+    <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time" class="hud-value">60</span><div class="time-bar"><div id="time-bar-fill" class="time-bar-fill"></div></div></div>
     <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
     <div class="hud-item"><span class="hud-label">Combo</span><span id="hud-combo" class="hud-value">&times;1.0</span></div>
     <div class="hud-item"><span class="hud-label">Hits</span><span id="hud-hits" class="hud-value">0</span></div>
   </section>
 
   <div id="playfield" class="playfield" aria-label="Target area">
-    <div id="countdown" class="countdown" hidden>3</div>
+    <div id="countdown" class="countdown" aria-live="polite" hidden>3</div>
   </div>
 
   <!-- Start screen -->
@@ -39,7 +39,11 @@
     <div class="panel">
       <h1>Flick Shot</h1>
       <p class="tagline">Sixty seconds. One mouse. How fast are your flicks?</p>
-      <p class="howto">Targets pop up at random spots. Click them before they vanish. Smaller targets are worth more. Chain hits to build your combo, but a miss breaks it and costs points.</p>
+      <ul class="howto">
+        <li>Click targets fast.</li>
+        <li>Combos multiply points.</li>
+        <li>A miss breaks your combo and costs points.</li>
+      </ul>
       <button id="btn-start" class="btn-primary" type="button">Start &mdash; 60 seconds</button>
       <p class="hint">Press Space to start &middot; click targets with your mouse</p>
       <div class="mini-board">
@@ -54,7 +58,8 @@
   <section id="screen-results" class="overlay" hidden>
     <div class="panel">
       <h2 id="results-title">Time&rsquo;s up</h2>
-      <p id="results-score" class="results-score">0</p>
+      <p id="results-score" class="results-score" aria-live="polite">0</p>
+      <p id="results-best" class="results-best"></p>
       <dl class="results-stats">
         <div><dt>Hit rate</dt><dd id="results-accuracy">&ndash;</dd></div>
         <div><dt>Avg reaction</dt><dd id="results-reaction">&ndash;</dd></div>
@@ -68,10 +73,13 @@
         <button class="btn-primary" type="submit">Save score</button>
       </form>
       <p id="name-saved" class="name-saved" hidden>Score saved to the local leaderboard.</p>
+      <p id="name-error" class="name-error" hidden>Couldn&rsquo;t save your score in this browser. Check storage settings and try again.</p>
       <div class="results-actions">
         <button id="btn-again" class="btn-primary" type="button">Play again</button>
+        <button id="btn-next" class="btn-ghost" type="button">Next player</button>
         <button id="btn-menu" class="btn-ghost" type="button">Back to start</button>
       </div>
+      <p id="results-countdown" class="results-countdown"></p>
     </div>
   </section>
 
@@ -82,6 +90,7 @@
       <p class="board-sub">Top 10 &middot; stored on this machine &middot; no network needed</p>
       <ol id="big-board" class="board-list big"></ol>
       <p id="big-board-empty" class="board-empty">No scores yet. Step up and play.</p>
+      <p class="board-cta">Play now at the station!</p>
       <p class="board-foot"><span id="board-best">Best score: &ndash;</span> &middot; play a round to get on the board &middot; <a href="index.html">back to game</a></p>
     </div>
   </section>

@@ -34,14 +34,15 @@ and the page shell. That first version was correct but flat: targets all the
 same size, a fixed spawn interval, no sound. The tuning that makes it a game
 was done by hand in WebStorm, playing the build after every change:
 
-- The difficulty curve (spawn 900 ms → 450 ms, size 88 px → 44 px) was tuned
+- The difficulty curve (spawn 800 ms → 500 ms, size 80 px → 52 px) was tuned
   by playing rounds and adjusting two numbers until round one felt welcoming
   and round ten felt hard.
-- The combo multiplier (up to x3.0) and the 25-point miss penalty were added
-  after the first playtests showed that random clicking scored almost as well
-  as careful aiming.
-- The 60-second idle auto-reset came from asking "what happens when a player
-  walks away mid-results?" — a booth problem, not a code problem.
+- The combo multiplier (up to x2.5 at 10 consecutive hits) and the 25-point
+  miss penalty were added after the first playtests showed that random
+  clicking scored almost as well as careful aiming.
+- The 12-second results auto-return and the 8-second abandon rule came from
+  asking "what happens when a player walks away mid-results?" — a booth
+  problem, not a code problem.
 
 Junie did the scaffolding; the game feel came from playing it.
 
@@ -74,6 +75,35 @@ game running in the browser while spawn intervals, target sizes, and sound
 volumes were changed. Roughly half the build time was spent playing the game
 and tuning two or three numbers at a time, which is the only way to tune a
 game that is fundamentally about feel.
+
+## What the saved time bought: first-player experience
+
+The honest measure of the AI tooling is not lines written, it is what the
+saved hours were spent on. Because Junie handled the scaffolding and Air
+handled the fiddly completions, the time went into the parts a first-time
+player actually feels — all decided by playing the game, not by generating
+more code:
+
+- **A welcoming opening.** The first 15 seconds run at fixed size and pace
+  (80 px targets, 800 ms spawns) so a stranger at a booth scores in the
+  first seconds instead of failing in them. The curve only tightens after
+  the player has already had fun.
+- **A start screen you can read while walking past.** Three short lines,
+  no paragraph: click fast, combos multiply, a miss costs you. Nothing to
+  study before the first click.
+- **No lost scores.** A top-10 score used to be lost if the player hit
+  "Play again" before saving. Now it saves automatically under the typed
+  name, and a failed save says so instead of pretending it worked.
+- **A booth that clears itself.** The results screen counts down 12 seconds
+  and hands the station to the next player; a walk-away mid-round is
+  abandoned after 8 seconds. No staff member has to babysit the station.
+- **A reason to play one more round.** The results screen tells the player
+  exactly how far they are from their personal best, and a golden target
+  worth a flat 250 points appears every 8 seconds to break the routine.
+
+None of those came out of a prompt. They came from watching what happens
+when a real person sits down, plays 60 seconds, and decides whether to play
+again. The AI tooling bought the time to watch that happen.
 
 ## What AI did, and what it did not do
 

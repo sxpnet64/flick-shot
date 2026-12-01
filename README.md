@@ -11,18 +11,24 @@ Cloud9 x JetBrains: Sky's the Limit Hackathon 2026.
 1. Click **Start — 60 seconds** (or press Space).
 2. Targets pop up at random spots. Click them before they vanish.
 3. Smaller targets are worth more points. Chain hits to raise your combo
-   multiplier (up to x3.0). A click that misses a target breaks your combo
-   and costs 25 points.
-4. When the 60 seconds run out, the results screen shows your score, hit
-   rate, average reaction time, and best combo. Top-10 scores can be saved
-   with a player name.
+   multiplier (up to x2.5 at 10 consecutive hits). A click that misses a
+   target breaks your combo and costs 25 points.
+4. Every 8 seconds a golden target appears — bigger, gone in 700 ms, worth
+   a flat 250 points, no combo multiplier.
+5. When the 60 seconds run out, the results screen shows your score, hit
+   rate, average reaction time, and best combo, plus how far you are from
+   your personal best. Top-10 scores can be saved with a player name.
 
 ## Booth-ready features
 
 - **Full loop:** start → 60-second round → results → play again, with one click.
 - **Clean reset between players:** the results screen returns to the start
-  screen, and after 60 seconds of inactivity the station resets itself
-  automatically, so nobody has to babysit the booth.
+  screen after 12 seconds without input (with a countdown shown), the start
+  screen resets itself after 60 seconds, and a round with no click for 8
+  seconds is abandoned — so nobody has to babysit the booth. A "Next player"
+  button clears the station at once; leaving without confirming a name
+  forfeits the score. Hitting "Play again" with an unsaved top-10 score
+  saves it automatically under the typed name (or "Player").
 - **Local leaderboard:** top 10 scores are stored in `localStorage` on the
   machine, no account and no network needed.
 - **Big-screen mode:** open `?board=1` on a second monitor to show a live
@@ -30,9 +36,10 @@ Cloud9 x JetBrains: Sky's the Limit Hackathon 2026.
 - **Offline:** the game works with no network at all. All visuals are drawn
   in code/CSS and all sounds are synthesized with the WebAudio API, so there
   are no external assets to fail.
-- **Difficulty curve:** targets spawn faster (900 ms → 450 ms) and shrink
-  (88 px → 44 px) as the round goes on, so the first round is welcoming and
-  the tenth is still a challenge.
+- **Difficulty curve:** targets spawn faster (800 ms → 500 ms) and shrink
+  (80 px → 52 px) as the round goes on, tightening in stages so the opening
+  15 seconds stay welcoming and the end stays competitive. A golden bonus
+  target appears every 8 seconds for a flat 250 points.
 
 ## Run it locally
 

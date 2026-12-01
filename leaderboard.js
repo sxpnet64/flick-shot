@@ -44,7 +44,9 @@
     var board = load();
     var rank = 1;
     for (var i = 0; i < board.length; i++) {
-      if (board[i].score > score) rank++;
+      // Count ties as ahead: the new entry sorts after equal scores, so
+      // its displayed rank must match its actual position on the board.
+      if (board[i].score >= score) rank++;
     }
     return rank;
   }
@@ -60,8 +62,10 @@
     });
     board.sort(function (a, b) { return b.score - a.score; });
     board = board.slice(0, MAX_ENTRIES);
-    save(board);
-    return board;
+    // Return whether the write actually landed, so the UI can say so
+    // instead of claiming "saved" when storage refused (private mode,
+    // quota full). Callers must check this value.
+    return save(board);
   }
 
   function best() {
