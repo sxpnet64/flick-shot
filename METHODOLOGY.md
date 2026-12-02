@@ -70,5 +70,6 @@ comparison is what turns a one-off demo into a queue.
 
 ## Tools
 
-Built in **WebStorm**, with **Junie** and **JetBrains AI (Air)** assisting.
-See `AI_SHOWCASE.md` for the workflow story.
+Built without JetBrains tools, then checked in **WebStorm** (one inspection
+fix) with comments added by **Junie**; JetBrains AI (Air) was not used.
+See `AI_SHOWCASE.md` for the honest account.

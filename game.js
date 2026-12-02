@@ -60,15 +60,18 @@
     soundOn = window.localStorage.getItem("flickshot.sound") !== "off";
   } catch (err) { /* storage unavailable, keep sound on */ }
 
+  // Lazily creates or resumes the audio context.
   function ctx() {
     if (!audioCtx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
+      // Bracket notation avoids tooling warnings for the unresolved webkitAudioContext reference.
+      var AC = window.AudioContext || window['webkitAudioContext'];
       if (AC) audioCtx = new AC();
     }
     if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
   }
 
+  // Plays a synthesized tone.
   function tone(freq, durMs, type, vol, whenMs) {
     if (!soundOn) return;
     var ac = ctx();
@@ -87,6 +90,7 @@
     osc.stop(t0 + durMs / 1000 + 0.05);
   }
 
+  // Plays a short synthesized noise burst.
   function noiseBurst(durMs, vol) {
     if (!soundOn) return;
     var ac = ctx();
@@ -104,6 +108,7 @@
     src.start();
   }
 
+  // Groups the game's synthesized sound effects.
   var sfx = {
     // Hit pitch rises two semitones per combo tier (0-2), so a hot
     // streak is audible as well as visible.
@@ -122,23 +127,30 @@
   };
 
   /* ---------- helpers ---------- */
+  // Restricts a value to an inclusive range.
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  // Interpolates between two values.
   function lerp(a, b, t) { return a + (b - a) * t; }
+  // Returns elapsed round progress from zero to one.
   function progress() { return clamp((Date.now() - roundStart) / ROUND_MS, 0, 1); }
   // Position of t inside the window [a, b], clamped to 0..1.
+  // Normalizes a value's position within a stage.
   function stage(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
   // Staged difficulty: opening 15s fixed, then eased down in two
   // segments (15-40s, 40-60s) instead of three knobs tightening at once.
+  // Returns the target size for the current round progress.
   function sizeAt(t) {
     if (t < 0.25) return SIZE_START;
     if (t < 0.667) return Math.round(lerp(SIZE_START, SIZE_MID, stage(t, 0.25, 0.667)));
     return Math.round(lerp(SIZE_MID, SIZE_END, stage(t, 0.667, 1)));
   }
+  // Returns the spawn delay for the current round progress.
   function intervalAt(t) {
     if (t < 0.25) return SPAWN_START_MS;
     if (t < 0.667) return Math.round(lerp(SPAWN_START_MS, SPAWN_MID_MS, stage(t, 0.25, 0.667)));
     return Math.round(lerp(SPAWN_MID_MS, SPAWN_END_MS, stage(t, 0.667, 1)));
   }
+  // Returns the target lifetime for the current round progress.
   function lifeAt(t) {
     if (t < 0.25) return LIFE_START_MS;
     if (t < 0.667) return Math.round(lerp(LIFE_START_MS, LIFE_MID_MS, stage(t, 0.25, 0.667)));
@@ -146,12 +158,15 @@
   }
   // Combo multiplier: 1.0 + 0.15 per consecutive hit, capped at x2.5
   // (10 hits). Combo tiers 3 / 6 / 10 get visual + pitch feedback.
+  // Calculates the current combo scoring multiplier.
   function multiplier() { return 1 + Math.min(combo, 10) * 0.15; }
+  // Selects the feedback tier for the current combo.
   function comboTier() { return combo >= 10 ? 3 : combo >= 6 ? 2 : combo >= 3 ? 1 : 0; }
 
   function show(el) { el.hidden = false; }
   function hide(el) { el.hidden = true; }
 
+  // Updates the active game state and visible screen.
   function setState(next) {
     state = next;
     hide($("screen-start"));
@@ -162,6 +177,7 @@
     if (next === "board") show($("screen-board"));
   }
 
+  // Refreshes the on-screen score, timer, and combo display.
   function updateHud() {
     $("hud-time").textContent = Math.ceil(timeLeftMs / 1000);
     $("hud-score").textContent = score.toLocaleString("en-US");
@@ -176,11 +192,13 @@
     }
   }
 
+  // Removes targets and floating scores from the playfield.
   function clearField() {
     var field = $("playfield");
     field.querySelectorAll(".target, .float-score").forEach(function (n) { n.remove(); });
   }
 
+  // Resets round timers, stats, and the playfield.
   function resetRound() {
     window.clearTimeout(goldenTimer);
     goldenAlive = false;
@@ -193,6 +211,7 @@
   }
 
   /* ---------- targets ---------- */
+  // Creates a standard target and schedules the next one.
   function spawnTarget() {
     if (state !== "playing") return;
     var field = $("playfield");
@@ -416,6 +435,7 @@
     lastActivity = Date.now();
   }
 
+  // Stops the round and displays its results.
   function endRound() {
     window.clearInterval(tickTimer);
     window.clearTimeout(spawnTimer);
