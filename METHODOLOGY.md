@@ -31,7 +31,7 @@ comparison is what turns a one-off demo into a queue.
 | 60-second rounds | Under the 3-minute limit, short enough for a queue, long enough to feel like a real test. |
 | Targets shrink and speed up in stages (80 px → 52 px, 800 ms → 500 ms) | A flat difficulty curve is either boring or brutal. The opening 15 seconds stay fixed, then the curve tightens in stages; the floors (52 px, 500 ms) keep the end competitive without turning cruel. |
 | Smaller targets score more | Rewards precision, not just speed; mirrors how aim trainers weight hard shots. |
-| Golden target every 8 seconds (flat 250 points, no combo multiplier) | One rule that is only this game's: a bigger, fast-vanishing bonus target breaks the "everything just gets smaller" pattern and gives every round a moment worth chasing. |
+| Golden target every 8 seconds (flat 250 points, no combo multiplier) | A timed bonus target: bigger, gone in 700 ms, worth a flat 250 points. It breaks the "everything just gets smaller" pattern and gives every round a moment worth chasing. |
 | Combo multiplier up to x2.5 at 10 hits, broken by a miss | Creates risk/reward tension and a reason to stay accurate under pressure. The cap is reachable in a normal round, so the reward is felt, not theoretical. |
 | Miss costs 25 points | Random clicking must not beat careful aiming. |
 | Results show score, hit rate, average reaction time, best combo, and the gap to your personal best | The score is the headline; reaction time is the skill the game trains, so it is shown, not hidden. "N points short of your best" is the reason to play one more round. |
@@ -67,9 +67,13 @@ comparison is what turns a one-off demo into a queue.
 - Golden target verified: one appears about every 8 seconds, is bigger than
   the current target size, vanishes after 700 ms, and pays a flat 250 points.
 - Responsive: playable on desktop and on a 390 px wide phone layout.
+- One CSS fix found during video recording ([hidden] override on the
+  countdown and name form), fixed by hand — see `README.md`.
 
 ## Tools
 
 Built without JetBrains tools, then checked in **WebStorm** (one inspection
 fix) with comments added by **Junie**; JetBrains AI (Air) was not used.
+One further one-line CSS fix ([hidden] override on the countdown and name
+form) was found by hand while recording the demo video on 2026-12-02.
 See `AI_SHOWCASE.md` for the honest account.

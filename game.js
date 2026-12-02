@@ -456,6 +456,12 @@
 
     // Personal-best comparison, computed before any save happens.
     var bestBefore = window.FlickShotBoard.best();
+    var titleEl = $("results-title");
+    if (score > 0 && score > bestBefore) {
+      titleEl.textContent = "New Record!";
+    } else {
+      titleEl.textContent = "Time's up";
+    }
     var bestEl = $("results-best");
     if (score > 0 && score > bestBefore) {
       bestEl.textContent = bestBefore > 0
@@ -583,15 +589,19 @@
   function wire() {
     $("btn-start").addEventListener("click", function () { ctx(); startCountdown(); });
     $("btn-again").addEventListener("click", function () { playAgain(); });
+    // "Back to start": same as Play again — save an unsaved top-10
+    // score first, and stay on the results screen if the save fails.
     $("btn-menu").addEventListener("click", function () {
+      if (!maybeAutoSave()) { show($("name-error")); return; }
       clearResultsTimer();
       resetRound();
       setState("start");
       window.FlickShotBoard.renderAll();
     });
     // "Next player": clear the station at once for the next person in
-    // line. An unsaved score is forfeited, same as walking away.
+    // line. An unsaved top-10 score is saved first, same as Play again.
     $("btn-next").addEventListener("click", function () {
+      if (!maybeAutoSave()) { show($("name-error")); return; }
       clearResultsTimer();
       resetRound();
       setState("start");

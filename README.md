@@ -26,8 +26,10 @@ Cloud9 x JetBrains: Sky's the Limit Hackathon 2026.
   screen after 12 seconds without input (with a countdown shown), the start
   screen resets itself after 60 seconds, and a round with no click for 8
   seconds is abandoned — so nobody has to babysit the booth. A "Next player"
-  button clears the station at once; leaving without confirming a name
-  forfeits the score. Hitting "Play again" with an unsaved top-10 score
+  button clears the station at once, and "Back to start" does the same;
+  both save an unsaved top-10 score first, and a failed save keeps the
+  station on the results screen with an error instead of dropping the
+  score. Hitting "Play again" with an unsaved top-10 score
   saves it automatically under the typed name (or "Player").
 - **Local leaderboard:** top 10 scores are stored in `localStorage` on the
   machine, no account and no network needed.
@@ -93,6 +95,13 @@ never wrote a line here. The game itself was written and tuned before
 WebStorm was installed; the JetBrains tools were used afterwards for
 inspection, a one-line fix, and documentation comments. See
 `AI_SHOWCASE.md` for the full, honest account.
+
+One more fix came from recording the demo video on 2026-12-02, and it was
+made by hand, not in WebStorm: the `.countdown` element sets
+`display: grid` and the name form sets `display: flex`, which overrode the
+browser's `[hidden]` rule, so the giant "GO!" stayed on screen for the
+whole round. The fix extends the existing `.overlay[hidden]` rule to
+`.countdown[hidden]` and `.name-form[hidden]` (one line in `style.css`).
 
 ## License
 

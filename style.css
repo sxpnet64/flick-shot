@@ -372,7 +372,7 @@ body {
 .results-rank { margin: 8px 0 0; font-weight: 700; color: var(--blue); min-height: 1.5em; }
 .results-best { margin: 6px 0 0; font-weight: 700; color: var(--blue); min-height: 1.5em; }
 .results-best.record { color: var(--green); }
-.results-countdown { margin: 14px 0 0; font-size: var(--text-sm); color: var(--muted); min-height: 1.5em; }
+.results-countdown { margin: 14px 0 0; font-size: 1rem; font-weight: 700; color: var(--blue); min-height: 1.5em; }
 .name-error { margin: 14px 0 0; color: var(--red); font-weight: 700; }
 .name-form { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .name-form label { font-weight: 600; }
@@ -388,28 +388,34 @@ body {
 .name-saved { margin: 14px 0 0; color: var(--green); font-weight: 700; }
 .results-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
 
-/* Booth board mode */
-.board-overlay { background: var(--navy-deep); }
+/* Booth board mode — sized in viewport-height units so the full top 10
+   plus the call-to-action fit on a 720p booth screen with no scrolling,
+   while growing back toward full size on a 1080p display. */
+.board-overlay { background: var(--navy-deep); padding: 8px; }
 .board-panel { width: min(760px, 100%); text-align: center; color: #fff; }
 .board-panel h1 {
-  font-size: clamp(4rem, 9vw, 6rem);
+  font-size: clamp(2rem, 6vh, 3.75rem);
   font-weight: 900;
   margin: 0 0 4px;
   letter-spacing: -0.03em;
+  line-height: 1.05;
+  white-space: nowrap;
 }
-.board-sub { margin: 0 0 24px; color: var(--sky); }
+.board-sub { margin: 0 0 1.2vh; color: var(--sky); line-height: 1.2; }
 .board-list.big li {
-  font-size: 2.5rem;
+  font-size: clamp(1.25rem, 3.6vh, 2.5rem);
   font-weight: 900;
-  padding: 14px 8px;
+  line-height: 1.2;
+  padding: 0.7vh 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   color: #fff;
 }
-.board-list.big .meta { font-size: 1.375rem; font-weight: 600; }
+.board-list.big .meta { font-size: clamp(0.875rem, 2.2vh, 1.375rem); font-weight: 600; }
 .board-cta {
-  margin: 28px 0 0;
-  font-size: 2rem;
+  margin: 1.8vh 0 0;
+  font-size: clamp(1.25rem, 3.2vh, 2rem);
   font-weight: 900;
+  line-height: 1.2;
   color: var(--gold);
   letter-spacing: -0.02em;
 }
@@ -419,7 +425,7 @@ body {
   content: " \2605";
   color: var(--gold);
 }
-.board-foot { margin-top: 24px; color: var(--sky); font-size: var(--text-sm); }
+.board-foot { margin-top: 1.2vh; color: var(--sky); font-size: var(--text-sm); line-height: 1.2; }
 .board-foot a { color: #fff; }
 
 .foot { padding: 14px 20px 18px; color: var(--sky); font-size: var(--text-sm); text-align: center; }
