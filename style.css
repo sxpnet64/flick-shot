@@ -252,7 +252,7 @@ body {
   overscroll-behavior: contain;
   z-index: 10;
 }
-.overlay[hidden] { display: none; }
+.overlay[hidden], .countdown[hidden], .name-form[hidden] { display: none; }
 
 .panel {
   width: min(560px, 100%);
